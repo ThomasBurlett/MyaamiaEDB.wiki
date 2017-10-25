@@ -20,25 +20,25 @@
  
 ### Download Application Package
 
-clone project folder to local machine (server)
+Clone project folder to local machine (server)
 
 ```bash
 git clone https://github.com/mingchaoliao/edb.git edb-src
 ```
 
-get into project folder
+Get into project folder
 
 ```bash
 cd edb-src
 ```
 
-make `artisan` executable
+Make `artisan` executable
 
 ```bash
 chmod 777 artisan
 ```
 
-download dependencies
+Download dependencies
 
 ```bash
 composer update
@@ -46,46 +46,46 @@ composer update
 
 ### Configuration
 
-make a copy of `.env.example` and name it to `.env`
+Make a copy of `.env.example` and name it to `.env`
 
 ```bash
 cp .env.example .env
 ```
 
-generate application key (do not re-generate key for server migration)
+Generate application key (do not re-generate key for server migration)
 
 ```bash
 php artisan key:generate
 ```
 
-create database in MySQL (user `root` account, or account with certain privilege)
+Create database in MySQL (user `root` account, or account with certain privilege)
 
 ```sql
 DREATE DATABASE <database name>;
 ```
 
-open `.env` file
+Open `.env` file
 
- - change `DB_HOST` to the MySQL server address (ip address)
- - change `DB_DATABASE` to the name of database created in previous step
- - change `DB_USERNAME` to the database user name you wanted to use
-   - if you want to create a new database user (using `root` account)
-     - create user
+ - Change `DB_HOST` to the MySQL server address (ip address)
+ - Change `DB_DATABASE` to the name of database created in previous step
+ - Change `DB_USERNAME` to the database user name you wanted to use
+   - If you want to create a new database user (using `root` account)
+     - Create user
        ```sql
        CREATE USER '<username>'@'localhost' IDENTIFIED BY '<password>';
        ```
-     - grant user with access to the application database
+     - Grant user with access to the application database
        ```sql
        GRANT ALL PRIVILEGES ON <database name created in previous step> . * TO '<username created in previous step>'@'localhost';
        ```
-     - reload all the privileges
+     - Reload all the privileges
        ```sql
        FLUSH PRIVILEGES;
        ```
- - change `DB_PASSWORD` to password of corresponding user
- - change `APP_ADMIN_NAME` to one of administrator name
- - change `APP_ADMIN_EMAIL` to email of administrator
- - change `DUMP_BINARY_PATH` to path of directory which contains binay file: mysqldump, in ubuntu, it's in `/usr/bin`
+ - Change `DB_PASSWORD` to password of corresponding user
+ - Change `APP_ADMIN_NAME` to one of administrator name
+ - Change `APP_ADMIN_EMAIL` to email of administrator
+ - Change `DUMP_BINARY_PATH` to path of directory which contains binay file: mysqldump, in ubuntu, it's in `/usr/bin`
 
 ```bash
 APP_ENV=local
@@ -118,22 +118,22 @@ DUMP_BINARY_PATH=<path of directory which contains binay file: mysqldump, in ubu
 php artisan migrate
 ```
 
-note: after executing this command, a default super administrator account have been created.
+Note: after executing this command, a default super administrator account have been created.
 
  - email: `admin@localhost`
  - password: same as value of `APP_KEY` in `.env` file
 
 ### Make Current User Have Access To Application Folder (For Apache Web Server)
 
-get current user
+Get current user
 
 ```bash
 whoami
 ```
 
-figure out default group for web content (in Ubuntu and Debian is `www-data`)
+Figure out default group for web content (in Ubuntu and Debian is `www-data`)
 
-add current user to web group
+Add current user to web group
 ```bash
 sudo usermod -a -G www-data <current user>
 sudo chgrp -R www-data /var/www
