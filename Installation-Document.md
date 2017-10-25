@@ -10,7 +10,7 @@
    - XML PHP Extension
  -  Download [Composer](https://getcomposer.org/)
  - Apache Web Server
-   - this project is configured for Apache web server. It is possible to deploy this project to a Nginx web server. If you are using Nginx, the following directive in your site configuration will direct all requests to the `index.php` front controller:
+   - This project is configured for Apache web server. It is possible to deploy this project to a Nginx web server. If you are using Nginx, the following directive in your site configuration will direct all requests to the `index.php` front controller:
        ```bash
        location / {
            try_files $uri $uri/ /index.php?$query_string;
