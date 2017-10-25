@@ -8,7 +8,7 @@
    - Mbstring PHP Extension
    - Tokenizer PHP Extension
    - XML PHP Extension
- -  Composer [download](https://getcomposer.org/)
+ -  Composer [(download)](https://getcomposer.org/)
  - Apache Web Server
    - This project is configured for Apache web server. It is possible to deploy this project to a Nginx web server. If you are using Nginx, the following directive in your site configuration will direct all requests to the `index.php` front controller:
        ```bash
